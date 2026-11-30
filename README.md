@@ -1,25 +1,46 @@
-# Sales performance versus targets
+# Sales performance vs target
 
-**Status: synthetic build-in-progress case study, not a completed Power BI report.**
-
-Prepared with assistant support for review, testing and adaptation. This is not presented as prior independent work or a real company engagement. No confidential employer data is included.
+> Synthetic case study. The data is fictional and was generated for this project. Analysis in Python (pandas); a Power BI draft is also included but not tested (see "Power BI status").
 
 ## Business question
-Which month, region and channel missed or exceeded target?
+Which month, region and channel missed or beat target, without repeating targets by salesperson?
 
-## Data and method
-37 sales transactions and 13 monthly region/channel targets. Targets are not allocated to salespeople. Target, gap and attainment are hidden when salesperson detail filters are used.
+## Key findings
+- **Overall:** net sales EGP 639,860 against a target of EGP 624,000, so **+EGP 15,860 and 102.5% attainment**. This includes EGP 3,000 of Online / Web sales that have no target. Without them, attainment is 102.1%.
+- **September missed:** 98.6% (-EGP 3,100), after 103.8% in July and 105.7% in August.
+- **West / Distributor is the only region and channel pair below target:** 98.4% (-EGP 2,870). The other three pairs with targets are between 103.1% and 103.7%.
+- **By region:** East 103.4%, West 100.9%. **By channel:** Direct 103.4%, Distributor 100.8%.
+- **Online / Web has no target.** Attainment is left blank there, not 0% or infinity.
 
-## Reference results and limits
-Synthetic net sales are EGP 639,860 versus target EGP 624,000, a positive gap of EGP 15,860 and attainment of 102.5417%. Zero-target attainment must be blank, not infinity or 0%. No forecast, growth or causal claim is made.
+![attainment region channel](attainment_region_channel.png)
+![sales vs target month](sales_vs_target_month.png)
 
-All figures describe the designed synthetic scenario, not an actual business outcome. Reference calculations and input checks were performed outside Power BI. They are acceptance targets, not proof that the M, DAX or native model works.
+## Method
+Net sales = gross - discount. Sales and targets are summed separately by month, region and channel, never joined row to row. Attainment = net sales / target, blank when the target is zero. Targets are not set per salesperson, so no salesperson attainment is shown.
 
-## Included assets
-Synthetic input data, data dictionary, model specification, Power Query M source, DAX measure source, report-build steps and expected-results tests. See the supplied build documentation for table grains, relationship directions, measure definitions, tests and exclusions.
+## Validation
+`analysis.py` asserts 37 sales rows, 13 target rows, net sales of 639,860 and targets of 624,000. The checks pass.
 
-## Not yet implemented or verified
-A generated PBIX draft is included for testing in Power BI Desktop. This version has not been natively tested. M and DAX have not been executed in Power BI Desktop. Relationships, refresh, visuals, slicers, drill-through and interactions still need native implementation and testing. No RLS, incremental refresh, gateway or built-in time intelligence is claimed.
+## What I would check next
+1. West distributors: what happened in September?
+2. Decide whether Online / Web needs a target.
+3. Check whether the September miss repeats.
 
-## Completion criteria
-Import and type the source data; validate keys and relationships; create each measure; compare whole-data and filtered results; test interactions; save and reopen PBIX; record the Desktop version and refresh/test results; capture actual report and Model view screenshots. Update this status only after those checks pass.
+## Limits
+Three months of synthetic data. No forecast, growth or causal claim. Salesperson totals exist in the data but cannot be compared with a target.
+
+## Files
+`Synthetic_Inputs.xlsx`, `analysis.py`, `Queries.pq`, `Measures.dax`, build guide, `.pbix` draft.
+
+## Run it
+```
+pip install -r requirements.txt
+python analysis.py
+```
+Reads `Synthetic_Inputs.xlsx`, runs the checks, prints the tables, and writes the CSV summaries and the charts in `images/`.
+
+## Power BI status
+A generated `.pbix` draft is included. It has not been opened or tested in Power BI Desktop, and the M and DAX in `Queries.pq` and `Measures.dax` have not been run there. Relationships, refresh, visuals and slicers still need native testing. Every number in this README comes from `analysis.py` (pandas), not from Power BI.
+
+---
+Synthetic data, prepared with assistant support. Not prior independent work and not a real company engagement. No employer or customer data is included.
