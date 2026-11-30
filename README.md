@@ -12,8 +12,8 @@ Which month, region and channel missed or beat target, without repeating targets
 - **By region:** East 103.4%, West 100.9%. **By channel:** Direct 103.4%, Distributor 100.8%.
 - **Online / Web has no target.** Attainment is left blank there, not 0% or infinity.
 
-![attainment region channel](attainment_region_channel.png)
-![sales vs target month](sales_vs_target_month.png)
+![attainment region channel](images/attainment_region_channel.svg)
+![sales vs target month](images/sales_vs_target_month.svg)
 
 ## Method
 Net sales = gross - discount. Sales and targets are summed separately by month, region and channel, never joined row to row. Attainment = net sales / target, blank when the target is zero. Targets are not set per salesperson, so no salesperson attainment is shown.
